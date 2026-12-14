@@ -95,3 +95,14 @@ def com_celular(im,cx=540,top=760,s=1.0,rim=WARM):
     px,py=int(cx+215*s),int(top+2*90*s-10*s+60*s)
     glow(im,px+10,py+30,int(120*s),CYAN,110)
     d=ImageDraw.Draw(im); d.rounded_rectangle((px,py,px+int(28*s),py+int(60*s)),radius=6,fill=CYAN+(255,))
+
+def degraus(im,x0=180,ground=1165,w=240,dh=85,n=3,rim=WARM):
+    """Escada de degraus subindo para a direita (progresso/marcos). Retorna [(cx,topo)] de cada degrau."""
+    tops=[]
+    def f(d):
+        for i in range(n):
+            top=ground-dh*(i+1); x=x0+i*w
+            d.rectangle((x,top,x+w+2,ground+5),fill=255); tops.append((x+w//2,top))
+        d.rectangle((0,ground,W,H+50),fill=255)
+    paste_mask(im,_shape(im.size,f,1.0),rim=rim)
+    return tops
