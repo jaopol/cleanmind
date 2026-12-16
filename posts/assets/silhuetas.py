@@ -106,3 +106,9 @@ def degraus(im,x0=180,ground=1165,w=240,dh=85,n=3,rim=WARM):
         d.rectangle((0,ground,W,H+50),fill=255)
     paste_mask(im,_shape(im.size,f,1.0),rim=rim)
     return tops
+
+def grupo(im,cx=540,ground=1165,s=1.0,rim=WARM):
+    """Três pessoas de costas, lado a lado, diante da luz (comunidade/apoio)."""
+    for dx,top,k in ((-285,ground-345*s,0.72),(290,ground-375*s,0.76),(0,ground-440*s,0.86)):
+        costas(im,cx=cx+dx*s,top=top,s=s*k,rim=rim)
+    chao(im,ground)
