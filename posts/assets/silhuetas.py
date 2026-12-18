@@ -112,3 +112,23 @@ def grupo(im,cx=540,ground=1165,s=1.0,rim=WARM):
     for dx,top,k in ((-285,ground-345*s,0.72),(290,ground-375*s,0.76),(0,ground-440*s,0.86)):
         costas(im,cx=cx+dx*s,top=top,s=s*k,rim=rim)
     chao(im,ground)
+
+def banco(im,cx=540,ground=1165,s=1.0,pessoa=-95,rim=WARM):
+    """Pessoa sentada num banco, de costas, olhando a luz (descanso/pausa). pessoa = deslocamento no banco."""
+    def corpo(d):
+        px=cx+pessoa*s; G=ground; hr=50*s; top=G-455*s
+        d.ellipse((px-hr*0.9,top,px+hr*0.9,top+2*hr),fill=255)
+        d.rectangle((px-27*s,top+75*s,px+27*s,top+130*s),fill=255)
+        d.polygon([(px-27*s,top+104*s),(px+27*s,top+104*s),(px+85*s,top+142*s),(px-85*s,top+142*s)],fill=255)
+        d.rounded_rectangle((px-108*s,top+118*s,px+108*s,G-110*s),radius=int(58*s),fill=255)
+        for sg in (-1,1):  # pernas abaixo do assento
+            d.line([(px+sg*42*s,G-115*s),(px+sg*42*s,G+4)],fill=255,width=int(40*s))
+    def assento(d):
+        G=ground; L=cx-300*s; R=cx+300*s
+        for a,b in ((262,212),(198,148),(118,92)):  # ripas do encosto e assento
+            d.rounded_rectangle((L,G-a*s,R,G-b*s),radius=int(8*s),fill=255)
+        for x in (L+45*s,R-45*s):
+            d.rectangle((x-11*s,G-255*s,x+11*s,G+4),fill=255)
+        d.rectangle((0,G,W,H+50),fill=255)
+    def f(d): corpo(d); assento(d)
+    paste_mask(im,_shape(im.size,f,1.0),rim=rim)
