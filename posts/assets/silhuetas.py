@@ -132,3 +132,18 @@ def banco(im,cx=540,ground=1165,s=1.0,pessoa=-95,rim=WARM):
         d.rectangle((0,G,W,H+50),fill=255)
     def f(d): corpo(d); assento(d)
     paste_mask(im,_shape(im.size,f,1.0),rim=rim)
+
+
+def montanha(im,cx=600,topo=890,ground=1175,rim=WARM,fundo=(58,70,80)):
+    """Montanha com cume plano em (cx,topo) e uma serra mais clara ao fundo (grandes marcos)."""
+    def serra(d):
+        d.polygon([(0,ground-70),(150,ground-165),(270,ground-90),(400,ground-60),(560,ground-60),
+                   (800,ground-120),(930,ground-200),(W,ground-120),(W,H),(0,H)],fill=255)
+    def pico(d):
+        k=ground-topo
+        d.polygon([(cx-60,topo),(cx+60,topo),(cx+125,topo+k*0.24),(cx+190,topo+k*0.33),(cx+300,topo+k*0.70),
+                   (cx+430,ground),(cx-520,ground),(cx-370,topo+k*0.74),(cx-275,topo+k*0.60),
+                   (cx-170,topo+k*0.30),(cx-115,topo+k*0.22)],fill=255)
+        d.rectangle((0,ground,W,H+50),fill=255)
+    paste_mask(im,_shape(im.size,serra,1.5),color=fundo)
+    paste_mask(im,_shape(im.size,pico,1.0),rim=rim)
